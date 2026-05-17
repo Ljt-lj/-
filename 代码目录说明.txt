@@ -1,0 +1,25 @@
+图书销售管理系统 - 代码目录说明（提交材料用）
+
+根目录
+  app.py              Flask 主程序：路由、业务逻辑、MD5 密码校验、数据库访问
+  requirements.txt   Python 依赖（Flask）
+  bookstore.db       首次运行 python app.py 时自动创建；也可用 flask --app app init-db
+  sql/
+    schema.sql        建表脚本（SQLite）
+    init_data.sql     初始化超级管理员与示例图书
+  templates/          Jinja2 页面模板
+    base.html         导航与布局
+    login.html        登录
+    index.html        首页工作台
+    users_*.html      用户管理（超级管理员 / 修改密码）
+    books_*.html      库存、查询、修改图书信息
+    purchase.html     进货、付款、退货、入库
+    sales.html        零售销售
+    finance.html      按时间段查看收支账单
+
+运行方式
+  1. pip install -r requirements.txt
+  2. python app.py
+  3. 浏览器打开 http://127.0.0.1:5000 ，使用 admin / admin123 登录
+
+数据库说明见 sql/schema.sql 表结构注释与各字段含义。

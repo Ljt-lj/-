@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}登录 - 图书销售管理系统{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-5">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <h1 class="h4 mb-4">登录</h1>
+        <form method="post">
+          <div class="mb-3">
+            <label class="form-label">用户名</label>
+            <input class="form-control" name="username" required autocomplete="username">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">密码</label>
+            <input type="password" class="form-control" name="password" required autocomplete="current-password">
+          </div>
+          <button type="submit" class="btn btn-primary w-100">进入系统</button>
+        </form>
+        <p class="text-muted small mt-3 mb-0">默认超级管理员：<code>admin</code> / <code>admin123</code>（首次运行自动建库）</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

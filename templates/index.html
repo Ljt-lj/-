@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}首页{% endblock %}
+{% block content %}
+<h1 class="h3 mb-4">工作台</h1>
+<p>当前用户：<strong>{{ user.username }}</strong>
+  {% if user.role == 'super_admin' %}（超级管理员）{% else %}（普通管理员）{% endif %}
+</p>
+<div class="row g-3">
+  <div class="col-md-4">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <h2 class="h6 text-muted">库存书目</h2>
+        <p class="display-6">{{ book_count }}</p>
+        <a href="{{ url_for('books_list') }}" class="stretched-link">查看库存</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <h2 class="h6 text-muted">未付款进货</h2>
+        <p class="display-6">{{ unpaid_purchase }}</p>
+        <a href="{{ url_for('purchase_index') }}" class="stretched-link">去处理</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <h2 class="h6 text-muted">待入库（已付款）</h2>
+        <p class="display-6">{{ pending_receive }}</p>
+        <a href="{{ url_for('purchase_index') }}" class="stretched-link">去入库</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}库存图书{% endblock %}
+{% block content %}
+<h1 class="h4 mb-3">库存图书</h1>
+<div class="table-responsive shadow-sm bg-white rounded">
+<table class="table table-hover mb-0">
+  <thead class="table-light">
+    <tr>
+      <th>编号</th><th>书号</th><th>ISBN</th><th>书名</th><th>作者</th><th>出版社</th><th>零售价</th><th>库存</th><th></th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for b in books %}
+    <tr>
+      <td>{{ b.id }}</td>
+      <td>{{ b.book_code }}</td>
+      <td>{{ b.isbn }}</td>
+      <td>{{ b.title }}</td>
+      <td>{{ b.author }}</td>
+      <td>{{ b.publisher }}</td>
+      <td>{{ '%.2f'|format(b.retail_price) }}</td>
+      <td>{{ b.stock }}</td>
+      <td><a href="{{ url_for('books_edit', bid=b.id) }}">修改</a></td>
+    </tr>
+    {% else %}
+    <tr><td colspan="9" class="text-center text-muted py-4">暂无图书记录</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

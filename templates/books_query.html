@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}图书查询{% endblock %}
+{% block content %}
+<h1 class="h4 mb-3">图书查询</h1>
+<form method="post" class="row g-3 bg-white p-4 shadow-sm rounded mb-4">
+  <div class="col-md-4">
+    <label class="form-label">书籍编号（内部 ID 或书号）</label>
+    <input class="form-control" name="book_id" placeholder="如 1 或 B00001">
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">ISBN</label>
+    <input class="form-control" name="isbn">
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">书名</label>
+    <input class="form-control" name="title">
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">作者</label>
+    <input class="form-control" name="author">
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">出版社</label>
+    <input class="form-control" name="publisher">
+  </div>
+  <div class="col-12">
+    <button type="submit" class="btn btn-primary">查询</button>
+  </div>
+</form>
+{% if request.method == 'POST' %}
+<h2 class="h6 text-muted mb-2">查询结果（{{ results|length }} 条）</h2>
+<div class="table-responsive shadow-sm bg-white rounded">
+<table class="table table-sm mb-0">
+  <thead><tr><th>编号</th><th>书号</th><th>ISBN</th><th>书名</th><th>作者</th><th>出版社</th><th>零售价</th><th>库存</th></tr></thead>
+  <tbody>
+    {% for b in results %}
+    <tr>
+      <td>{{ b.id }}</td><td>{{ b.book_code }}</td><td>{{ b.isbn }}</td><td>{{ b.title }}</td>
+      <td>{{ b.author }}</td><td>{{ b.publisher }}</td><td>{{ '%.2f'|format(b.retail_price) }}</td><td>{{ b.stock }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="8" class="text-center text-muted">无匹配记录</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endif %}
+{% endblock %}

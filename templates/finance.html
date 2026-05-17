@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}财务账单{% endblock %}
+{% block content %}
+<h1 class="h4 mb-3">账单查询（按时间段）</h1>
+<form method="post" class="row g-2 align-items-end bg-white p-3 shadow-sm rounded mb-4">
+  <div class="col-auto">
+    <label class="form-label">开始日期</label>
+    <input type="date" class="form-control" name="start">
+  </div>
+  <div class="col-auto">
+    <label class="form-label">结束日期</label>
+    <input type="date" class="form-control" name="end">
+  </div>
+  <div class="col-auto">
+    <button type="submit" class="btn btn-primary">查询</button>
+  </div>
+</form>
+
+{% if request.method == 'POST' %}
+<div class="row g-4">
+  <div class="col-lg-6">
+    <h2 class="h6 text-success mb-2">收入记录（{{ income|length }} 条）</h2>
+    <div class="table-responsive bg-white shadow-sm rounded" style="max-height:28rem;overflow:auto">
+    <table class="table table-sm mb-0">
+      <thead class="sticky-top bg-light"><tr><th>时间</th><th>金额</th><th>说明</th></tr></thead>
+      <tbody>
+        {% for r in income %}
+        <tr>
+          <td>{{ r.created_at }}</td>
+          <td class="text-success">{{ '%.2f'|format(r.amount) }}</td>
+          <td>{{ r.description }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="3" class="text-muted">该时段无收入</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <h2 class="h6 text-danger mb-2">支出记录（{{ expense|length }} 条）</h2>
+    <div class="table-responsive bg-white shadow-sm rounded" style="max-height:28rem;overflow:auto">
+    <table class="table table-sm mb-0">
+      <thead class="sticky-top bg-light"><tr><th>时间</th><th>金额</th><th>说明</th></tr></thead>
+      <tbody>
+        {% for r in expense %}
+        <tr>
+          <td>{{ r.created_at }}</td>
+          <td class="text-danger">{{ '%.2f'|format(r.amount) }}</td>
+          <td>{{ r.description }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="3" class="text-muted">该时段无支出</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    </div>
+  </div>
+</div>
+{% else %}
+<p class="text-muted">请选择日期范围后查询。</p>
+{% endif %}
+{% endblock %}

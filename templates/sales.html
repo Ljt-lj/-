@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}图书销售{% endblock %}
+{% block content %}
+<h1 class="h4 mb-3">图书销售（按零售价扣减库存）</h1>
+<div class="row g-4">
+  <div class="col-lg-5">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <form method="post">
+          <div class="mb-3">
+            <label class="form-label">选择图书</label>
+            <select class="form-select" name="book_id" required>
+              <option value="">请选择</option>
+              {% for b in books %}
+              <option value="{{ b.id }}">{{ b.title }} — ¥{{ '%.2f'|format(b.retail_price) }}，库存 {{ b.stock }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">数量</label>
+            <input class="form-control" name="quantity" type="number" min="1" required>
+          </div>
+          <button class="btn btn-primary">售出</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-7">
+    <h2 class="h6 text-muted mb-2">最近销售</h2>
+    <div class="table-responsive bg-white shadow-sm rounded">
+    <table class="table table-sm mb-0">
+      <thead><tr><th>时间</th><th>图书</th><th>数量</th><th>单价</th><th>合计</th></tr></thead>
+      <tbody>
+        {% for s in recent %}
+        <tr>
+          <td>{{ s.created_at }}</td>
+          <td>{{ s.book_title }}</td>
+          <td>{{ s.quantity }}</td>
+          <td>{{ '%.2f'|format(s.unit_price) }}</td>
+          <td>{{ '%.2f'|format(s.total_amount) }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" class="text-center text-muted">暂无记录</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
